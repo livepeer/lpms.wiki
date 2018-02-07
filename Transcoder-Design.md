@@ -20,6 +20,8 @@ Each stage has an associated context holding the relevant data.
 
 We assume one audio and/or one video stream per input, to be sent to the corresponding output. Audio-only or video-only streams should work. Behavior is undefined with multiple streams per container.
 
+⚠️  We should stop the job if there is more than one stream per media type in an input.
+
 **Demuxer** : Extracts each stream out of a container. A container is the "outermost" element that holds video streams, audio streams, subtitles, timing information, metadata, etc. Examples of container formats: HLS, MPEG transport streams, WebM, MP4, Matroska, etc.
 
 For Livepeer, we only need one demuxer per input.
@@ -30,7 +32,7 @@ For Livepeer, we usually only need one decoder per input.
 
 ⚠️  We should avoid decoding if we are only transmuxing; eg copying a stream from one container to another.
 
-**Rescaling** : Whereby a frame of video is resized [1].
+**Rescaling** : Whereby a frame of video is resized.
 
 ⚠️  We should ensure that LPMS does not scale *up* anything from the source. If we do that, we lose quality and gain bitrate.
 
